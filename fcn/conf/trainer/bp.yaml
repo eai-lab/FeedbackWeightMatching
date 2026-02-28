@@ -1,0 +1,11 @@
+name: BP
+dfa: False
+epoch: 5
+
+bp_update: 0
+
+optimizer:
+  lr: 1e-3
+  optim: sgd
+  weight_decay: 0
+  batch: 64

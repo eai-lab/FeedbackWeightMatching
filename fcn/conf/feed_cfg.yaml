@@ -1,0 +1,17 @@
+defaults:
+  - _self_
+  - data: cifar10
+  - model: medium
+  - trainer: bp
+
+exp_num: 9999
+seed: 42
+device: 0
+use_iden: True
+
+output_path: outputs/feedback/${model.model_name}/${data.data_name}/
+
+hydra:
+  run:
+    dir: ${output_path}
+

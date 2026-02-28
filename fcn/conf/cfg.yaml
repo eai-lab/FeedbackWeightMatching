@@ -1,0 +1,19 @@
+defaults:
+  - _self_
+  - data: cifar10
+  - model: medium
+  - logger: wandb
+  - trainer: dfa
+
+exp_num: 9999
+seed: 42
+device: 0
+code_test: True
+
+resume: False
+
+output_path: outputs/${trainer.name}/${model.model_name}/${data.data_name}/EXP${exp_num}
+
+hydra:
+  run:
+    dir: ${output_path}
