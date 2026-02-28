@@ -1,0 +1,5 @@
+project: bert
+tags: test
+name: "${model.model_name}_${data.data_name}_EXP${exp_num}"
+mode: disabled
+resume: False

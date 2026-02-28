@@ -1,0 +1,17 @@
+torch==2.1.2
+torchvision==0.16.2
+torchtext==0.16.2
+tqdm
+wandb
+seaborn
+numpy<2
+# opencv==4.7.0
+Pillow==9.2.0
+pandas
+evaluate
+transformers==4.37.2
+hydra-core
+scipy
+scikit-learn
+opencv-python==4.5.5.64
+omegaconf

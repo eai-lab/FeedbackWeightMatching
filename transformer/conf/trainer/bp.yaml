@@ -1,0 +1,10 @@
+dfa: False
+epoch: 5
+
+bp_update: 0
+
+optimizer:
+  lr: 2e-5
+  optim: adamw
+  weight_decay: 0.01
+  batch: 64

@@ -1,0 +1,18 @@
+model_name: vit_tiny
+img_size : 224
+patch_size : 16
+in_chans : 3
+embed_dim : 192
+depth : 12
+num_heads : 3
+mlp_ratio : 4
+ckpt_path : vit_tiny_patch16_224_in21k
+pretrained : False
+
+# for dfa
+weight_matching : False
+feed_path : False
+
+# for overridding
+num_classes : 1
+use_dfa : False

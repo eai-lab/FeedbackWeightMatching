@@ -1,0 +1,24 @@
+model_name: bert_tiny
+act: grelu
+hidden_dim: 128
+inter_dim: 512
+n_heads: 2
+n_layers: 2
+dropout: 0.1
+layernorm: True
+max_len: 512
+
+pretrained: False
+ckpt_path: prajjwal1/bert-tiny
+init: uniform
+
+# for dfa
+weight_matching: False
+feed_path: False
+target: output
+
+# for overridding
+out_dim: 1
+vocab_size: 1
+type_vocab_size: 1
+loss: single

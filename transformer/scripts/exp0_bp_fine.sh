@@ -1,0 +1,35 @@
+#!/bin/bash
+START_EXP_NUM=100
+
+data=glue
+data_name=mrpc
+
+wandbmode=disabled
+code_test=False
+
+seed=0
+lr_rate=2e-5
+weight_decay=0.01
+batch=64
+epoch=6
+trainer=bp
+pretrained=True
+model=bert_small
+max_len=512
+
+gpu_id=0
+tags='bp_finetune'
+
+
+echo "EXP_NUM: $START_EXP_NUM, Model: $model"
+
+echo "Start experiment $START_EXP_NUM"
+python train.py trainer=$trainer data=$data data.data_name=$data_name model=$model model.pretrained=$pretrained model.max_len=$max_len \
+                trainer.optimizer.batch=$batch trainer.optimizer.lr=$lr_rate trainer.optimizer.weight_decay=$weight_decay trainer.epoch=$epoch code_test=$code_test \
+                device=$gpu_id logger.tags=$tags logger.mode=$wandbmode \
+                exp_num=$START_EXP_NUM seed=$seed 
+                
+sleep 3
+wait
+
+echo "finish $START_EXP_NUM"

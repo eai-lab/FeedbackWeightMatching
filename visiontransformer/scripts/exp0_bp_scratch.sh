@@ -1,0 +1,36 @@
+#!/bin/bash
+START_EXP_NUM=0
+
+data=food101
+
+wandbmode=disabled
+code_test=False
+
+seed=0
+lr_rate=2e-5
+weight_decay=0.01
+batch=64
+epoch=10
+trainer=bp
+pretrained=False
+model=vit_base
+
+gpu_id=0
+tags='bp_finetune'
+
+data=cifar10
+model=vit_tiny
+
+
+echo "EXP_NUM: $START_EXP_NUM, Model: $model"
+
+echo "Start experiment $START_EXP_NUM"
+python train.py trainer=$trainer data=$data model=$model model.pretrained=$pretrained \
+                trainer.optimizer.batch=$batch trainer.optimizer.lr=$lr_rate trainer.optimizer.weight_decay=$weight_decay trainer.epoch=$epoch code_test=$code_test \
+                device=$gpu_id logger.tags=$tags logger.mode=$wandbmode \
+                exp_num=$START_EXP_NUM seed=$seed 
+                
+sleep 3
+wait
+
+echo "finish $START_EXP_NUM"

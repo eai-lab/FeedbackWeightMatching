@@ -1,0 +1,5 @@
+data_name: cifar10
+source: ImageNet
+mean : [0.491, 0.482, 0.447]
+std : [0.247, 0.243, 0.262]
+size : 224
